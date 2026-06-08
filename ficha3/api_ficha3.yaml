@@ -1,0 +1,504 @@
+openapi: 3.0.3
+
+info:
+  title: API de Exemplo da Ficha 3
+  description: Definição exemplificativa de uma API em OpenAPI 3 para a ficha 3 da UC de Programação III do curso de Multimédia do ISMT.
+  version: 1.0.0
+  contact:
+    email: geral@ismt.pt
+
+servers:
+  - url: http://localhost:5000/api/v1
+    description: Servidor local
+
+tags:
+  - name: student
+    description: Dados referentes aos alunos do curso
+  - name: teacher
+    description: Dados referentes aos professores das disciplinas
+  - name: subject
+    description: Dados referentes às disciplinas do curso
+
+paths:
+  /students:
+    get:
+      tags:
+        - student
+      summary: Obter todos os alunos
+      operationId: getStudents
+      responses:
+        '200':
+          description: Lista de alunos obtida com sucesso
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Student'
+        '500':
+          description: Erro interno do servidor
+
+    post:
+      tags:
+        - student
+      summary: Criar um novo aluno
+      operationId: createStudent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentInput'
+      responses:
+        '201':
+          description: Aluno criado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        '400':
+          description: Dados inválidos
+        '500':
+          description: Erro interno do servidor
+
+  /students/{id}:
+    get:
+      tags:
+        - student
+      summary: Obter um aluno pelo ID
+      operationId: getStudentById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID do aluno
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Aluno encontrado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        '404':
+          description: Aluno não encontrado
+        '500':
+          description: Erro interno do servidor
+
+    put:
+      tags:
+        - student
+      summary: Atualizar um aluno existente
+      operationId: updateStudent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID do aluno
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentInput'
+      responses:
+        '200':
+          description: Aluno atualizado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Student'
+        '400':
+          description: Dados inválidos
+        '404':
+          description: Aluno não encontrado
+        '500':
+          description: Erro interno do servidor
+
+    delete:
+      tags:
+        - student
+      summary: Eliminar um aluno existente
+      operationId: deleteStudent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID do aluno
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '204':
+          description: Aluno eliminado com sucesso
+        '404':
+          description: Aluno não encontrado
+        '500':
+          description: Erro interno do servidor
+
+  /teachers:
+    get:
+      tags:
+        - teacher
+      summary: Obter todos os professores
+      operationId: getTeachers
+      responses:
+        '200':
+          description: Lista de professores obtida com sucesso
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Teacher'
+        '500':
+          description: Erro interno do servidor
+
+    post:
+      tags:
+        - teacher
+      summary: Criar um novo professor
+      operationId: createTeacher
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeacherInput'
+      responses:
+        '201':
+          description: Professor criado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teacher'
+        '400':
+          description: Dados inválidos
+        '500':
+          description: Erro interno do servidor
+
+  /teachers/{id}:
+    get:
+      tags:
+        - teacher
+      summary: Obter os dados de um professor
+      operationId: getTeacherById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID do professor
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Professor encontrado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teacher'
+        '404':
+          description: Professor não encontrado
+        '500':
+          description: Erro interno do servidor
+
+    put:
+      tags:
+        - teacher
+      summary: Atualizar um professor existente
+      operationId: updateTeacher
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID do professor
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeacherInput'
+      responses:
+        '200':
+          description: Professor atualizado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Teacher'
+        '400':
+          description: Dados inválidos
+        '404':
+          description: Professor não encontrado
+        '500':
+          description: Erro interno do servidor
+
+    delete:
+      tags:
+        - teacher
+      summary: Eliminar um professor existente
+      operationId: deleteTeacher
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID do professor
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '204':
+          description: Professor eliminado com sucesso
+        '404':
+          description: Professor não encontrado
+        '500':
+          description: Erro interno do servidor
+
+  /subjects:
+    get:
+      tags:
+        - subject
+      summary: Obter todas as disciplinas
+      operationId: getSubjects
+      responses:
+        '200':
+          description: Lista de disciplinas obtida com sucesso
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Subject'
+        '500':
+          description: Erro interno do servidor
+
+    post:
+      tags:
+        - subject
+      summary: Criar uma nova disciplina
+      operationId: createSubject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubjectInput'
+      responses:
+        '201':
+          description: Disciplina criada com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+        '400':
+          description: Dados inválidos
+        '500':
+          description: Erro interno do servidor
+
+  /subjects/{id}:
+    get:
+      tags:
+        - subject
+      summary: Obter uma disciplina pelo ID
+      operationId: getSubjectById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID da disciplina
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Disciplina encontrada com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+        '404':
+          description: Disciplina não encontrada
+        '500':
+          description: Erro interno do servidor
+
+    put:
+      tags:
+        - subject
+      summary: Atualizar uma disciplina existente
+      operationId: updateSubject
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID da disciplina
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubjectInput'
+      responses:
+        '200':
+          description: Disciplina atualizada com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subject'
+        '400':
+          description: Dados inválidos
+        '404':
+          description: Disciplina não encontrada
+        '500':
+          description: Erro interno do servidor
+
+    delete:
+      tags:
+        - subject
+      summary: Eliminar uma disciplina existente
+      operationId: deleteSubject
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID da disciplina
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '204':
+          description: Disciplina eliminada com sucesso
+        '404':
+          description: Disciplina não encontrada
+        '500':
+          description: Erro interno do servidor
+
+components:
+  schemas:
+    Student:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Chave primária da entidade aluno
+          example: 1
+        name:
+          type: string
+          description: Nome completo do aluno
+          example: Carlos Silva
+        address:
+          type: string
+          description: Morada fiscal do aluno
+          example: Rua A
+        nif:
+          type: integer
+          description: NIF do aluno
+          example: 123456789
+        subjects:
+          type: array
+          description: Todas as disciplinas a que o aluno se encontra inscrito
+          items:
+            $ref: '#/components/schemas/Subject'
+
+    StudentInput:
+      type: object
+      required:
+        - name
+        - address
+        - nif
+      properties:
+        name:
+          type: string
+          description: Nome completo do aluno
+          example: Carlos Silva
+        address:
+          type: string
+          description: Morada fiscal do aluno
+          example: Rua A
+        nif:
+          type: integer
+          description: NIF do aluno
+          example: 123456789
+
+    Teacher:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Chave primária do professor
+          example: 1
+        name:
+          type: string
+          description: Nome do professor
+          example: Maria Sousa
+        email:
+          type: string
+          description: Endereço de email do professor
+          example: maria@ismt.pt
+        subjects:
+          type: array
+          description: Todas as disciplinas que o professor leciona
+          items:
+            $ref: '#/components/schemas/Subject'
+
+    TeacherInput:
+      type: object
+      required:
+        - name
+        - email
+      properties:
+        name:
+          type: string
+          description: Nome do professor
+          example: Maria Sousa
+        email:
+          type: string
+          description: Endereço de email do professor
+          example: maria@ismt.pt
+
+    Subject:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Chave primária da disciplina
+          example: 1
+        name:
+          type: string
+          description: Nome da disciplina
+          example: Matemática
+        totalHours:
+          type: number
+          format: float
+          description: Total de horas letivas da disciplina
+          example: 25
+        teacher:
+          description: Professor que leciona a disciplina
+          allOf:
+            - $ref: '#/components/schemas/Teacher'
+
+    SubjectInput:
+      type: object
+      required:
+        - name
+        - totalHours
+      properties:
+        name:
+          type: string
+          description: Nome da disciplina
+          example: Matemática
+        totalHours:
+          type: number
+          format: float
+          description: Total de horas letivas da disciplina
+          example: 25

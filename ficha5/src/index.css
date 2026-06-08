@@ -1,0 +1,9 @@
+body {
+  background-color: #615c5c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  color: white;
+}
